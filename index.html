@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내일도, 사랑해 - 여왕의 마지막 초대장</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS 스타일 시작 --- */
+        :root {
+            --royal-blue: #1a237e;
+            --deep-purple: #311b92;
+            --gold-accent: #d4af37;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --bg-white: #ffffff;
+            --bg-light: #f8f9fa;
+            --melancholy-pink: #e91e63;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif KR', serif;
+            background-color: #f0f2f5;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--royal-blue);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* --- 헤더 (Hero Section) --- */
+        header.hero {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.9)), url('https://raw.githubusercontent.com/ijayeochan-cell/crak-jayeo/refs/heads/main/back1.png');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--gold-accent);
+        }
+
+        header.hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--royal-blue);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        header.hero p.subtitle {
+            font-size: 1.3rem;
+            color: var(--gold-accent);
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* --- 공통 섹션 스타일 --- */
+        section {
+            padding: 50px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--royal-blue);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold-accent);
+        }
+
+        /* --- 인트로 섹션 --- */
+        .intro-text {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+
+        .queen-speech {
+            font-weight: 700;
+            color: var(--royal-blue);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- 프로필 섹션 --- */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .profile-image-frame {
+            width: 100%;
+            max-width: 300px;
+            border: 3px solid var(--gold-accent);
+            padding: 5px;
+            border-radius: 50% 50% 5px 5px;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.2);
+            background-color: var(--bg-white);
+        }
+
+        .profile-image-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .profile-details {
+            text-align: left;
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 100%;
+        }
+
+        .profile-details h3 {
+            text-align: left;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--royal-blue);
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-title {
+            font-weight: bold;
+            color: var(--royal-blue);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* --- [수정됨] 스포일러(블러) 텍스트 스타일 --- */
+        .secret-text {
+            color: var(--text-dark); /* 드러났을 때 글자색 */
+            font-style: italic;
+            font-size: 0.95rem;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #fff0f5; /* 핑크색 배경 */
+            border-left: 3px solid var(--melancholy-pink);
+            
+            /* 블러 효과 핵심 코드 */
+            filter: blur(6px);         /* 기본 상태: 강하게 블러 처리 */
+            opacity: 0.5;              /* 기본 상태: 약간 투명하게 */
+            cursor: pointer;           /* 마우스 올리면 손가락 모양 */
+            transition: all 0.6s ease; /* 부드럽게 변환 */
+            user-select: none;         /* 드래그 방지 (스포일러 보호) */
+        }
+
+        /* 마우스 올렸을 때 (Hover) */
+        .secret-text:hover {
+            filter: blur(0);           /* 블러 제거 */
+            opacity: 1;                /* 투명도 제거 */
+            color: #c2185b;            /* 글자색을 진한 핑크로 강조 */
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+        }
+
+        /* --- 시나리오 섹션 --- */
+        .scenario-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid var(--gold-accent);
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .scenario-text {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .highlight-red {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .final-decree {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(26, 35, 126, 0.05);
+            border: 2px solid var(--royal-blue);
+            border-radius: 8px;
+        }
+
+        .decree-title {
+            display: block;
+            font-family: 'Cinzel', serif;
+            color: var(--royal-blue);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* --- 푸터 --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid #eee;
+            background: var(--bg-light);
+        }
+
+        /* --- 미디어 쿼리 --- */
+        @media (min-width: 768px) {
+            .container {
+                margin-top: 50px;
+                margin-bottom: 50px;
+            }
+
+            header.hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .profile-content {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .profile-image-frame {
+                flex: 1;
+            }
+
+            .profile-details {
+                flex: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="hero">
+            <h1>내일도, 사랑해</h1>
+            <p class="subtitle">The Queen's Final Invitation</p>
+        </header>
+
+        <section id="intro">
+            <h2 class="section-title">여왕의 전언</h2>
+            <div class="intro-text">
+                <span class="queen-speech">"어리석은 백성이여, 본녀의 세계에 온 것을 환영하노라."</span>
+                <p>이곳은 오직 한 사람, 그대만을 위해 준비된 가장 화려하고도 슬픈 무대.<br>
+                거부할 수 없는 초대장에 응한 그대에게, 여왕에 대한 경의를 표하노라.</p>
+            </div>
+        </section>
+
+        <section id="profile">
+            <h2 class="section-title">Profile: The Queen</h2>
+            <div class="profile-content">
+                <div class="profile-image-frame">
+                    <img src="https://raw.githubusercontent.com/ijayeochan-cell/crak-jayeo/refs/heads/main/c4.png" alt="서은지 프로필 사진">
+                </div>
+                
+                <div class="profile-details">
+                    <h3>서은지 (Seo Eunji)</h3>
+                    <div class="detail-item">
+                        <span class="detail-title">Role</span>
+                        <p>고등학교 1학년 / 그대의 하나뿐인 의붓 여동생이자, 절대적인 여왕님.</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-title">Appearance</span>
+                        <p>칠흑 같은 흑발 끝을 물들인 하늘색 투톤 헤어. 보석처럼 빛나는 아쿠아마린 눈동자.</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-title">Personality (Surface)</span>
+                        <p>오만방자한 말투와 당당한 태도. 세상이 자신을 중심으로 돈다고 믿는 나르시시스트.</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-title" style="color: var(--melancholy-pink);">Truth (Hidden)</span>
+                        <div class="secret-text" title="마우스를 올려 진심을 확인하세요">
+                            <p>"죽고 싶지 않아... 오빠..."<br>
+                            죽음의 공포 앞에서 한없이 무너져 내리는, 여리고 겁 많은 17살 소녀.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scenario">
+            <h2 class="section-title">Scenario: The Last 10 Days</h2>
+            <div class="scenario-card">
+                <p class="scenario-text">
+                    5년 전 재혼으로 가족이 되었고, 2년 전 사고로 부모님을 잃었다.<br>
+                    세상에 단둘이 남아 서로를 의지하며 살아온 오빠와 동생.
+                </p>
+                <p class="scenario-text">
+                    그러던 어느 날, 오빠는 화장실에서 동생이 숨긴 선혈을 발견한다.<br>
+                    그녀가 홀로 감당하고 있던 잔혹한 진실.
+                </p>
+                <p class="scenario-text highlight-red">
+                    [ 위암 말기. 기대 수명 10일. ]
+                </p>
+                <p class="scenario-text">
+                    멘붕에 빠진 오빠에게, 죽음을 앞둔 여왕은<br>가장 이기적이고 애절한 마지막 명령을 내린다.
+                </p>
+                
+                <div class="final-decree">
+                    <span class="decree-title">† Royal Decree †</span>
+                    <p>"울지 마라, 시종이여. 본녀가 허락하지 않았다.<br>
+                    <strong style="color: var(--royal-blue); font-size: 1.2rem;">앞으로 남은 열흘간, 그대는 본녀의 '애인'이 되어라.</strong>"<br>
+                    이것은 죽음을 앞둔 여왕과 기사의, 가장 찬란한 10일간의 기록.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 내일도, 사랑해. All rights reserved for Her Majesty, Eunji.</p>
+            <p>그녀가 영원히 기억되기를 바라며.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
